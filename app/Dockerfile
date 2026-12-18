@@ -1,5 +1,5 @@
 # Build context is app/ (the deploy workflow runs `docker build .` inside app/).
-FROM python:3.15-slim AS base
+FROM python:3.15-slim@sha256:b70a7fb3e60ceaf202ec9643be7d05cfddd334840ec58c54cda64242d743e41d AS base
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -24,7 +24,7 @@ RUN python sources.py runtime /opt/archipelago --version "$MULTIWORLDGG_VERSION"
 COPY . ./
 
 FROM base AS test
-COPY --from=node:24-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 /usr/local/bin/node /usr/local/bin/node
 RUN python -m unittest test_launch test_room test_oidc test_cross_player test_hosting \
     && node --test test_site.js
 # Smoke test: built-in and custom games generate together and appear in the editor.
