@@ -24,7 +24,7 @@ RUN python sources.py runtime /opt/archipelago --version "$MULTIWORLDGG_VERSION"
 COPY . ./
 
 FROM base AS test
-COPY --from=node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202 /usr/local/bin/node /usr/local/bin/node
 RUN python -m unittest test_launch test_room test_oidc test_cross_player test_hosting \
     && node --test test_site.js
 # Smoke test: built-in and custom games generate together and appear in the editor.
