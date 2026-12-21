@@ -1,7 +1,7 @@
 #http
 services:
   app:
-    image: ghcr.io/mahn-ke/multiworld-by-vincent:latest@sha256:9070dcd33cb880e3cc7d0bebfba79a2935372e39577e5ccddede3e19be81bc1f
+    image: ghcr.io/mahn-ke/multiworld-by-vincent:latest@sha256:b7ac967e55b81cb034e5c46064c7b84d78d1bc6f871c58139811ccb823880525
     restart: on-failure:5
     init: true
     stop_grace_period: 30s
